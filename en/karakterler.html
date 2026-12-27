@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stil.css">
+<link rel="stylesheet" href="../canli.css">
 </head>
 <body>
 <header class="ust">
@@ -40,7 +41,10 @@
     <p class="giris-metni">A family of four pandas living in a wooden house with a round door, in the middle of the bamboo forest on Bamboo Hill.</p>
     <div class="izgara bosluk-ust">
     <article class="kart karakter puki">
-      <img src="../img/puki.jpg" alt="Little panda Puki in red dungarees with a yellow star on the front" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="puki" data-klip="../medya/puki.mp4" aria-label="Make Puki talk: play the clip">
+        <img src="../img/puki.jpg" alt="Little panda Puki in red dungarees with a yellow star on the front" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Tap me!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">5 years old</span>
         <h3>Puki</h3>
@@ -51,7 +55,10 @@
       </div>
     </article>
 <article class="kart karakter nini">
-      <img src="../img/nini.jpg" alt="Baby panda Nini in a lilac romper, holding a bamboo rattle" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="nini" data-klip="../medya/nini.mp4" aria-label="Make Nini talk: play the clip">
+        <img src="../img/nini.jpg" alt="Baby panda Nini in a lilac romper, holding a bamboo rattle" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Tap me!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">Baby sister</span>
         <h3>Nini</h3>
@@ -62,7 +69,10 @@
       </div>
     </article>
 <article class="kart karakter lili">
-      <img src="../img/lili.jpg" alt="Mom Lili in a turquoise cardigan and glasses, watering the garden" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="lili" data-klip="../medya/lili.mp4" aria-label="Make Mom Lili talk: play the clip">
+        <img src="../img/lili.jpg" alt="Mom Lili in a turquoise cardigan and glasses, watering the garden" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Tap me!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">Loving mom</span>
         <h3>Mom Lili</h3>
@@ -73,7 +83,10 @@
       </div>
     </article>
 <article class="kart karakter bobi">
-      <img src="../img/bobi.jpg" alt="Dad Bobi in a yellow apron and chef's hat, smiling with a wooden spoon" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="bobi" data-klip="../medya/bobi.mp4" aria-label="Make Dad Bobi talk: play the clip">
+        <img src="../img/bobi.jpg" alt="Dad Bobi in a yellow apron and chef's hat, smiling with a wooden spoon" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Tap me!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">Playful chef</span>
         <h3>Dad Bobi</h3>
@@ -109,5 +122,6 @@
   </div>
 </footer>
 <script src="../site.js"></script>
+<script src="../canli.js"></script>
 </body>
 </html>

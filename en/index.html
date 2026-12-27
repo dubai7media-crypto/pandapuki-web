@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stil.css">
+<link rel="stylesheet" href="../canli.css">
 </head>
 <body>
 <header class="ust">
@@ -34,7 +35,9 @@
   </div>
 </header>
 <main>
-<section class="kapak">
+<section class="kapak canli-kapak">
+  <video class="kapak-video" src="../medya/kapak.mp4" poster="../img/kapak-canli.jpg" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="ucusan" data-ucusan aria-hidden="true"></div>
   <div class="kap">
     <h1>A loving panda family on Bamboo Hill</h1>
     <p>Turkish cartoons in which Puki and his family learn about sharing, feelings and everyday habits. Calm, cute and safe for little ones.</p>
@@ -42,6 +45,15 @@
       <a class="dugme dugme-yt" href="https://www.youtube.com/@pandapukitv?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe on YouTube</a>
       <a class="dugme dugme-acik" href="karakterler.html">Meet the family</a>
     </div>
+  </div>
+  <div class="tepe" aria-hidden="true"></div>
+</section>
+
+<section class="oyun-bolum" id="oyun">
+  <div class="kap ortala">
+    <h2>Who Makes This Sound?</h2>
+    <p class="giris-metni">Listen to the sound and find the animal!</p>
+    <div class="oyun-kutu" data-oyun="../"><noscript><p>Please turn on JavaScript to play the game.</p></noscript></div>
   </div>
 </section>
 
@@ -60,7 +72,24 @@
 
 <section class="bolum bolum-yesil">
   <div class="kap yan-yana aile-blok">
-    <img src="../img/aile.jpg" alt="Dad Bobi, Puki, and Mom Lili holding baby Nini, waving in front of their house" width="1400" height="781" loading="lazy">
+    <div class="aile-kutular">
+      <button type="button" class="sahne puki" data-karakter="puki" data-klip="../medya/puki.mp4" aria-label="Make Puki talk: play the clip">
+        <img src="../img/puki.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Puki</span><span class="sahne-dugme">Tap me!</span>
+      </button>
+      <button type="button" class="sahne nini" data-karakter="nini" data-klip="../medya/nini.mp4" aria-label="Make Nini talk: play the clip">
+        <img src="../img/nini.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Nini</span><span class="sahne-dugme">Tap me!</span>
+      </button>
+      <button type="button" class="sahne lili" data-karakter="lili" data-klip="../medya/lili.mp4" aria-label="Make Mom Lili talk: play the clip">
+        <img src="../img/lili.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Mom Lili</span><span class="sahne-dugme">Tap me!</span>
+      </button>
+      <button type="button" class="sahne bobi" data-karakter="bobi" data-klip="../medya/bobi.mp4" aria-label="Make Dad Bobi talk: play the clip">
+        <img src="../img/bobi.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Dad Bobi</span><span class="sahne-dugme">Tap me!</span>
+      </button>
+    </div>
     <div>
       <h2>Meet the family</h2>
       <p>Curious <strong>Puki</strong>, his sleepy baby sister <strong>Nini</strong>, calm and caring <strong>Mom Lili</strong>, and <strong>Dad Bobi</strong>, who turns the kitchen into a playground.</p>
@@ -103,5 +132,7 @@
 </footer>
 <script src="../videolar-listesi.js"></script>
 <script src="../site.js"></script>
+<script src="../oyun.js"></script>
+<script src="../canli.js"></script>
 </body>
 </html>
