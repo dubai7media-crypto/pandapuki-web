@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stil.css">
+<link rel="stylesheet" href="../canli.css">
 </head>
 <body>
 <header class="ust">
@@ -40,7 +41,10 @@
     <p class="giris-metni">Семья из четырёх панд, которая живёт в деревянном домике с круглой дверью посреди бамбукового леса на Бамбуковом холме.</p>
     <div class="izgara bosluk-ust">
     <article class="kart karakter puki">
-      <img src="../img/puki.jpg" alt="Маленький панда Пуки в красном комбинезоне с жёлтой звездой на груди" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="puki" data-klip="../medya/puki.mp4" aria-label="Пуки: включить видео">
+        <img src="../img/puki.jpg" alt="Маленький панда Пуки в красном комбинезоне с жёлтой звездой на груди" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Нажми!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">5 лет</span>
         <h3>Пуки</h3>
@@ -51,7 +55,10 @@
       </div>
     </article>
 <article class="kart karakter nini">
-      <img src="../img/nini.jpg" alt="Малышка-панда Нини в сиреневом комбинезончике с бамбуковой погремушкой" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="nini" data-klip="../medya/nini.mp4" aria-label="Нини: включить видео">
+        <img src="../img/nini.jpg" alt="Малышка-панда Нини в сиреневом комбинезончике с бамбуковой погремушкой" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Нажми!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">Младшая сестрёнка</span>
         <h3>Нини</h3>
@@ -62,7 +69,10 @@
       </div>
     </article>
 <article class="kart karakter lili">
-      <img src="../img/lili.jpg" alt="Мама Лили в бирюзовой кофте и очках поливает сад" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="lili" data-klip="../medya/lili.mp4" aria-label="Мама Лили: включить видео">
+        <img src="../img/lili.jpg" alt="Мама Лили в бирюзовой кофте и очках поливает сад" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Нажми!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">Любящая мама</span>
         <h3>Мама Лили</h3>
@@ -73,7 +83,10 @@
       </div>
     </article>
 <article class="kart karakter bobi">
-      <img src="../img/bobi.jpg" alt="Папа Боби в жёлтом фартуке и поварском колпаке улыбается с деревянной ложкой" width="800" height="600" loading="lazy">
+      <button type="button" class="sahne" data-karakter="bobi" data-klip="../medya/bobi.mp4" aria-label="Папа Боби: включить видео">
+        <img src="../img/bobi.jpg" alt="Папа Боби в жёлтом фартуке и поварском колпаке улыбается с деревянной ложкой" width="800" height="600" loading="lazy">
+        <span class="sahne-dugme">Нажми!</span>
+      </button>
       <div class="kart-ic">
         <span class="etiket">Весёлый повар</span>
         <h3>Папа Боби</h3>
@@ -109,5 +122,6 @@
   </div>
 </footer>
 <script src="../site.js"></script>
+<script src="../canli.js"></script>
 </body>
 </html>
