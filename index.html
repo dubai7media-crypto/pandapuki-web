@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="canli.css">
 </head>
 <body>
 <header class="ust">
@@ -34,7 +35,9 @@
   </div>
 </header>
 <main>
-<section class="kapak">
+<section class="kapak canli-kapak">
+  <video class="kapak-video" src="medya/kapak.mp4" poster="img/kapak-canli.jpg" width="1280" height="720" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="ucusan" data-ucusan aria-hidden="true"></div>
   <div class="kap">
     <h1>Bambu Tepesi'nde sevgi dolu bir panda ailesi</h1>
     <p>Puki ve ailesiyle paylaşmayı, duyguları ve günlük alışkanlıkları öğreten Türkçe çizgi filmler. Küçükler için sakin, sevimli ve güvenli.</p>
@@ -42,6 +45,15 @@
       <a class="dugme dugme-yt" href="https://www.youtube.com/@pandapukitv?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> YouTube'da abone ol</a>
       <a class="dugme dugme-acik" href="karakterler.html">Aileyle tanışın</a>
     </div>
+  </div>
+  <div class="tepe" aria-hidden="true"></div>
+</section>
+
+<section class="oyun-bolum" id="oyun">
+  <div class="kap ortala">
+    <h2>Bu Ses Kimin?</h2>
+    <p class="giris-metni">Sesi dinle, hangi hayvan olduğunu bul!</p>
+    <div class="oyun-kutu" data-oyun=""><noscript><p>Oyun için tarayıcıda JavaScript açık olmalı.</p></noscript></div>
   </div>
 </section>
 
@@ -60,7 +72,24 @@
 
 <section class="bolum bolum-yesil">
   <div class="kap yan-yana aile-blok">
-    <img src="img/aile.jpg" alt="Baba Bobi, Puki, Anne Lili ve kucağında bebek Nini evlerinin önünde el sallıyor" width="1400" height="781" loading="lazy">
+    <div class="aile-kutular">
+      <button type="button" class="sahne puki" data-karakter="puki" data-klip="medya/puki.mp4" aria-label="Puki konuşsun: klibi oynat">
+        <img src="img/puki.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Puki</span><span class="sahne-dugme">Dokun bana!</span>
+      </button>
+      <button type="button" class="sahne nini" data-karakter="nini" data-klip="medya/nini.mp4" aria-label="Nini konuşsun: klibi oynat">
+        <img src="img/nini.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Nini</span><span class="sahne-dugme">Dokun bana!</span>
+      </button>
+      <button type="button" class="sahne lili" data-karakter="lili" data-klip="medya/lili.mp4" aria-label="Anne Lili konuşsun: klibi oynat">
+        <img src="img/lili.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Anne Lili</span><span class="sahne-dugme">Dokun bana!</span>
+      </button>
+      <button type="button" class="sahne bobi" data-karakter="bobi" data-klip="medya/bobi.mp4" aria-label="Baba Bobi konuşsun: klibi oynat">
+        <img src="img/bobi.jpg" alt="" width="800" height="600" loading="lazy">
+        <span class="sahne-ad">Baba Bobi</span><span class="sahne-dugme">Dokun bana!</span>
+      </button>
+    </div>
     <div>
       <h2>Aileyle tanışın</h2>
       <p>Meraklı <strong>Puki</strong>, uykucu minik kardeşi <strong>Nini</strong>, sakin ve şefkatli <strong>Anne Lili</strong> ve mutfağı oyun alanına çeviren <strong>Baba Bobi</strong>.</p>
@@ -102,5 +131,7 @@
 </footer>
 <script src="videolar-listesi.js"></script>
 <script src="site.js"></script>
+<script src="oyun.js"></script>
+<script src="canli.js"></script>
 </body>
 </html>

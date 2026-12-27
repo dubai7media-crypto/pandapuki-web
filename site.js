@@ -13,9 +13,9 @@ document.querySelectorAll(".menu-dugme").forEach(function (d) {
 (function () {
   var dil = (document.documentElement.lang || "tr").slice(0, 2);
   var METIN = {
-    tr: { yakinda: "İlk bölüm çok yakında!", haber: "Yeni bölümler yayınlandığında haber almak için YouTube kanalımıza abone olabilirsiniz.", abone: "YouTube'da abone ol" },
-    en: { yakinda: "The first episode is coming soon!", haber: "Subscribe to our YouTube channel to hear when new episodes come out.", abone: "Subscribe on YouTube" },
-    ru: { yakinda: "Первая серия совсем скоро!", haber: "Подпишитесь на наш YouTube-канал, чтобы узнать о выходе новых серий.", abone: "Подписаться на YouTube" }
+    tr: { yakinda: "İlk bölüm çok yakında!", haber: "Yeni bölümler yayınlandığında haber almak için YouTube kanalımıza abone olabilirsiniz.", abone: "YouTube'da abone ol", izle: "İzle" },
+    en: { yakinda: "The first episode is coming soon!", haber: "Subscribe to our YouTube channel to hear when new episodes come out.", abone: "Subscribe on YouTube", izle: "Watch" },
+    ru: { yakinda: "Первая серия совсем скоро!", haber: "Подпишитесь на наш YouTube-канал, чтобы узнать о выходе новых серий.", abone: "Подписаться на YouTube", izle: "Смотреть" }
   };
   if (!METIN[dil]) dil = "tr";
   var M = METIN[dil];
@@ -41,18 +41,38 @@ document.querySelectorAll(".menu-dugme").forEach(function (d) {
 
     hedef.innerHTML = secilen.map(function (v) {
       // İsteğe bağlı çeviri: baslik_en, aciklama_ru gibi alanlar; yoksa Türkçesi görünür
-      var baslik = (v["baslik_" + dil] || v.baslik || "Panda Puki ve Ailesi").replace(/</g, "&lt;");
-      var aciklama = (v["aciklama_" + dil] || v.aciklama || "").replace(/</g, "&lt;");
+      var temiz = function (m) { return m.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+      var baslik = temiz(v["baslik_" + dil] || v.baslik || "Panda Puki ve Ailesi");
+      var aciklama = temiz(v["aciklama_" + dil] || v.aciklama || "");
       return (
-        '<article class="kart">' +
-        '<div class="video-kutu">' +
-        '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?rel=0" ' +
-        'title="' + baslik + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" ' +
-        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
-        "</div>" +
+        '<article class="kart" id="' + temiz(v.id) + '">' +
+        '<div class="video-kutu"><button type="button" class="video-ac" data-video="' + temiz(v.id) + '" aria-label="' + M.izle + ": " + baslik + '">' +
+        '<img src="' + (v.kapak || "/img/og.jpg") + '" alt="" width="640" height="360" loading="lazy">' +
+        '<span class="oynat" aria-hidden="true"></span></button></div>' +
         '<div class="kart-ic"><h3>' + baslik + "</h3>" + (aciklama ? "<p>" + aciklama + "</p>" : "") + "</div>" +
         "</article>"
       );
     }).join("");
   });
+
+  // Kapağa dokununca oynatıcı açılır; o ana kadar YouTube'a hiçbir istek gitmez.
+  document.querySelectorAll(".video-ac").forEach(function (d) {
+    var id = d.getAttribute("data-video"), cerceve = null;
+    d.addEventListener("click", function () {
+      document.dispatchEvent(new CustomEvent("puki-ses", { detail: "video-" + id })); // diğer sesler sussun
+      cerceve = document.createElement("iframe");
+      cerceve.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&autoplay=1&playsinline=1";
+      cerceve.title = d.closest(".kart").querySelector("h3").textContent;
+      cerceve.allow = "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      cerceve.referrerPolicy = "strict-origin-when-cross-origin"; cerceve.allowFullscreen = true;
+      d.hidden = true; d.parentNode.appendChild(cerceve); cerceve.focus();
+    });
+    document.addEventListener("puki-ses", function (e) {
+      if (cerceve && e.detail !== "video-" + id) { cerceve.remove(); cerceve = null; d.hidden = false; }
+    });
+  });
+
+  // videolar.html#<id> → o bölümün kartına git (kartlar sonradan oluştuğu için elle)
+  var aranan = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (aranan && aranan.classList.contains("kart")) aranan.scrollIntoView({ block: "center" });
 })();
